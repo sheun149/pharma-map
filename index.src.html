@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>의약품 심사 맵</title>
+<meta name="description" content="제네릭·자료제출의약품·개량신약의 안전성·유효성, 품질(기시법), GMP 심사 24개 항목과 식약처 민원인안내서 15건·규정 6건을 한 화면에 정리한 의약품 품목허가 심사 맵">
+<meta name="theme-color" content="#0F172A">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="의약품 심사 맵">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="의약품 심사 맵">
+<meta property="og:description" content="제네릭·자료제출의약품·개량신약 3유형 × 안전성·유효성·품질·GMP 3대 축 24개 심사 항목과 식약처 민원인안내서·규정을 매핑한 심사 맵">
+<meta property="og:type" content="website">
+<style>
+@font-face{
+  font-family:"Pretendard";
+  src:url(data:font/woff2;base64,__FONT_B64__) format("woff2");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+:root{
+  --navy:#0F172A; --ink:#16213A; --blue:#2563EB; --blue-d:#1D4ED8; --teal:#0D9488; --teal-d:#0F766E;
+  --indigo:#4338CA; --red:#DC2626; --amber:#B45309;
+  --bg:#F8FAFC; --card:#FFFFFF; --line:#E6ECF5; --line2:#F1F5F9;
+  --muted:#64748B; --muted2:#94A3B8;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -22px rgba(15,23,42,.45);
+  --r:16px;
+  --sat:env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--navy); font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; overflow-x:hidden; overflow-x:clip;
+  letter-spacing:-0.01em; word-break:keep-all; overflow-wrap:break-word;
+}
+button{font-family:inherit;color:inherit}
+.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.lock{overflow:hidden}
+
+/* ---------- shell ---------- */
+.shell{display:block;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(248,250,252,.88);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line2);padding-top:var(--sat)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;max-width:1200px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(155deg,#1E40AF 0%,#0F172A 100%);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800;letter-spacing:-.04em;box-shadow:0 6px 14px -8px rgba(15,23,42,.9)}
+.brand strong{display:block;font-size:15px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.brand span{display:block;font-size:10.5px;color:var(--muted2);font-weight:500;margin-top:3px;letter-spacing:0}
+.iconbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:#475569;cursor:pointer}
+.side{display:none}
+main{padding:16px 20px 108px;max-width:1200px;margin:0 auto}
+
+/* ---------- segmented ---------- */
+.segwrap{position:sticky;top:calc(63px + var(--sat));z-index:20;padding:12px 0 10px;background:var(--bg);margin:0 -2px}
+.segwrap::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:11px;background:linear-gradient(var(--bg),rgba(248,250,252,0))}
+.seg{display:flex;gap:4px;padding:4px;background:#EDF1F7;border-radius:13px}
+.seg button{flex:1;min-width:0;border:0;background:none;font-size:12.5px;font-weight:600;color:#64748B;padding:9px 4px;border-radius:9px;cursor:pointer;letter-spacing:-.02em;transition:.16s;white-space:nowrap}
+.seg button[aria-selected="true"]{background:#fff;color:var(--navy);font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.08),0 6px 14px -10px rgba(15,23,42,.55)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 20px 18px;color:#fff;background:linear-gradient(158deg,#141F38 0%,#0F172A 52%,#131E36 100%);box-shadow:0 20px 40px -30px rgba(15,23,42,.9)}
+.hero::after{content:"";position:absolute;top:-70px;right:-60px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.42),rgba(13,148,136,0) 68%)}
+.hero::before{content:"";position:absolute;left:-40px;bottom:-90px;width:220px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.34),rgba(37,99,235,0) 70%)}
+.hero>*{position:relative;z-index:1}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:#8FD8CF;background:rgba(13,148,136,.16);border:1px solid rgba(13,148,136,.35);padding:4px 9px;border-radius:999px;letter-spacing:0}
+.hero h2{font-size:20px;line-height:1.42;font-weight:700;letter-spacing:-.035em;margin:12px 0 0}
+.nw{white-space:nowrap}
+.hero .lead{font-size:12.5px;line-height:1.68;color:#AEBDD2;margin:9px 0 0;letter-spacing:-.005em}
+.stats{display:flex;gap:7px;margin-top:16px}
+.stat{flex:1;min-width:0;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:9px 10px}
+.stat b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.stat span{display:block;font-size:10px;color:#93A3BA;margin-top:2px;letter-spacing:0}
+.stat.req b{color:#93C5FD}.stat.par b{color:#7DD3C8}.stat.ex b{color:#CBD5E1}
+.bchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.bchip{font-size:10px;color:#C7D2E1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:3.5px 8px;border-radius:6px;letter-spacing:0}
+
+/* ---------- journey ---------- */
+.journey{display:flex;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,0));mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,0))}
+.journey::-webkit-scrollbar{display:none}
+.step{position:relative;padding-right:20px;flex:none}
+.step::after{content:"";position:absolute;left:23px;right:0;top:11px;height:1.5px;background:#E3EAF3}
+.step:last-child{padding-right:0}.step:last-child::after{display:none}
+.step .num{width:23px;height:23px;border-radius:50%;border:1.5px solid #DCE4EF;background:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;color:#94A3B8;letter-spacing:0}
+.step .lbl{font-size:10.5px;color:#7B8AA0;margin-top:6px;white-space:nowrap;letter-spacing:-.01em}
+.step.done .num{background:#0F172A;border-color:#0F172A;color:#fff}
+.step.done .lbl{color:#475569}
+.step.now .num{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px #DBE7FE}
+.step.now .lbl{color:var(--blue-d);font-weight:700}
+
+/* ---------- section head ---------- */
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 11px}
+.shead h3{font-size:13.5px;font-weight:700;letter-spacing:-.02em;margin:0}
+.shead .cnt{font-size:10.5px;color:var(--muted2);font-weight:500}
+
+/* ---------- pillar ---------- */
+.pillars{display:grid;grid-template-columns:1fr;gap:11px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 15px 6px;box-shadow:var(--shadow)}
+.ph{display:flex;align-items:center;gap:10px}
+.picon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.ph .tt{flex:1;min-width:0}
+.ph h4{font-size:14px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.3}
+.ph .en{font-size:10px;color:var(--muted2);margin-top:2px;letter-spacing:0;font-weight:500}
+.status{font-size:10px;font-weight:700;padding:4px 8px;border-radius:999px;letter-spacing:0;white-space:nowrap;flex:none}
+.st-req{color:#1D4ED8;background:#EFF4FF;border:1px solid #DBE7FE}
+.st-par{color:#0F766E;background:#ECFDF8;border:1px solid #CFF3EC}
+.st-ex{color:#64748B;background:#F1F5F9;border:1px solid #E5EAF1}
+.note{font-size:11px;line-height:1.55;color:#5B6B82;background:#F8FAFC;border:1px solid #EEF3F9;border-radius:9px;padding:9px 10px;margin-top:11px;letter-spacing:-.005em}
+.items{margin-top:4px}
+.item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #F3F7FB;padding:11px 0 10px;cursor:pointer}
+.item:first-child{border-top:0}
+.sdot{width:7px;height:7px;border-radius:50%;flex:none}
+.sdot.req{background:var(--blue)}.sdot.par{background:var(--teal)}.sdot.ex{background:#CBD5E1}
+.item .nm{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:#1B2942;letter-spacing:-.02em;line-height:1.42}
+.item .sm{display:block;font-size:10.5px;font-weight:500;color:var(--muted2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em}
+.item .chev{color:#C7D2E0}
+
+/* ---------- docs ---------- */
+.searchrow{display:flex;gap:8px}
+.searchbox{flex:1;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:var(--shadow)}
+.searchbox input{border:0;outline:0;flex:1;min-width:0;font-family:inherit;font-size:13px;color:var(--navy);background:none;letter-spacing:-.01em}
+.searchbox input::placeholder{color:#A9B6C7}
+.searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-top:11px;padding-bottom:3px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{font-size:11px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#64748B;white-space:nowrap;cursor:pointer;letter-spacing:-.01em}
+.fchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.typetoggle{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11px;color:var(--muted);letter-spacing:-.01em}
+.sw{width:34px;height:20px;border-radius:999px;background:#DCE4EF;border:0;padding:2px;cursor:pointer;flex:none;transition:.18s}
+.sw i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:.18s}
+.sw[aria-pressed="true"]{background:var(--blue)}
+.sw[aria-pressed="true"] i{transform:translateX(14px)}
+.count{font-size:10.5px;color:var(--muted2);margin:14px 2px 0}
+.doc{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:9px;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.doc .meta{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted2);letter-spacing:0;flex-wrap:wrap}
+.doc .meta b{font-weight:600;color:#8496AD}
+.doc h5{font-size:13px;font-weight:700;letter-spacing:-.025em;margin:6px 0 0;line-height:1.45;color:#152238}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.tag{font-size:9.5px;padding:3px 7px;border-radius:6px;background:#F2F6FA;color:#64748B;letter-spacing:0}
+.tag.pl{background:#EFF4FF;color:#1D4ED8}
+.tag.pl.quality{background:#ECFDF8;color:#0F766E}
+.tag.pl.gmp{background:#F0F1FE;color:#4338CA}
+.tag.ty{background:#FFF8ED;color:#B45309}
+.newbadge{font-size:9px;font-weight:800;color:#fff;background:var(--red);padding:2px 5px;border-radius:4px;letter-spacing:.02em}
+
+/* ---------- mine ---------- */
+.empty{border:1.5px dashed #D8E2EF;border-radius:16px;padding:34px 22px;text-align:center;background:#FBFDFF;margin-top:8px}
+.empty .ic{width:44px;height:44px;border-radius:14px;background:#EEF4FC;color:#6C8AB5;display:grid;place-items:center;margin:0 auto 12px}
+.empty b{display:block;font-size:13px;letter-spacing:-.02em}
+.empty p{font-size:11.5px;color:var(--muted2);line-height:1.6;margin:6px 0 0}
+.minecard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:9px;box-shadow:var(--shadow)}
+.minecard .top{display:flex;align-items:center;gap:8px}
+.bar{height:5px;border-radius:99px;background:#EEF3F9;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563EB,#0D9488)}
+
+/* ---------- tabbar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px;color:#96A5B8;font-size:10px;font-weight:600;letter-spacing:-.01em;cursor:pointer;position:relative}
+.tabbar button.on{color:var(--blue-d)}
+.tabbar .bdg{position:absolute;top:1px;right:calc(50% - 20px);min-width:15px;height:15px;border-radius:99px;background:var(--blue);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;padding:0 4px;letter-spacing:0}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(12,20,36,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .24s}
+.scrim.on{opacity:1}
+.sheet{position:fixed;inset:0;z-index:61;pointer-events:none}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -20px 60px -20px rgba(15,23,42,.5);transform:translateY(102%);transition:transform .3s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;pointer-events:auto}
+.sheet.open .panel{transform:translateY(0)}
+.panel .body{overflow-y:auto;padding:0 20px 8px;overscroll-behavior:contain}
+.grab{width:38px;height:4px;border-radius:99px;background:#DDE5EF;margin:9px auto 0;flex:none}
+.phd{padding:12px 0 0;position:sticky;top:0;background:#fff;z-index:2}
+.phd .line{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.ptag{font-size:10px;font-weight:700;padding:4px 8px;border-radius:6px;letter-spacing:0}
+.phd h2{font-size:18px;font-weight:700;letter-spacing:-.035em;margin:0;line-height:1.35;color:#101B2E}
+.phd .sub{font-size:11.5px;color:var(--muted2);margin-top:5px;letter-spacing:-.01em}
+.closebtn{position:absolute;right:0;top:12px;width:30px;height:30px;border-radius:9px;border:0;background:#F3F6FA;color:#64748B;display:grid;place-items:center;cursor:pointer}
+.pbody{overflow-y:auto;padding:0 20px 22px;min-height:0}
+.sec{margin-top:19px}
+.sech{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.sech h3{font-size:11.5px;font-weight:800;color:#41506A;letter-spacing:.01em;margin:0}
+.sech .n{font-size:9.5px;color:#94A3B8;background:#F1F5F9;border-radius:5px;padding:2px 6px;letter-spacing:0}
+.blist{list-style:none;margin:0;padding:0}
+.blist li{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:#41506A;background:#F8FAFC;border:1px solid #EDF2F8;border-radius:9px;padding:8px 10px;margin-bottom:6px;letter-spacing:-.01em}
+.blist li .lb{font-size:9px;font-weight:700;color:#94A3B8;background:#fff;border:1px solid #E4EBF4;border-radius:4px;padding:1px 5px;flex:none;margin-top:1px;letter-spacing:0}
+.chk{display:flex;gap:10px;width:100%;align-items:flex-start;padding:10px 0;border:0;border-top:1px solid #F3F7FB;background:none;text-align:left;font-size:12px;line-height:1.55;color:#334155;cursor:pointer;letter-spacing:-.015em}
+.chk:first-of-type{border-top:0;padding-top:2px}
+.chk .box{width:17px;height:17px;border-radius:5px;border:1.5px solid #CBD5E1;flex:none;display:grid;place-items:center;margin-top:1px;color:transparent;background:#fff}
+.chk[aria-checked="true"] .box{background:var(--blue);border-color:var(--blue);color:#fff}
+.chk[aria-checked="true"] .tx{color:#8C9BB0}
+.reflist{list-style:none;margin:0;padding:0}
+.reflist li{display:flex;gap:9px;margin-bottom:11px}
+.reflist .n{width:17px;height:17px;border-radius:5px;background:#FEF2F2;color:#DC2626;font-size:9.5px;font-weight:800;display:grid;place-items:center;flex:none;margin-top:2px;letter-spacing:0}
+.reflist b{display:block;font-size:12px;color:#152238;letter-spacing:-.02em;font-weight:700}
+.reflist p{margin:3px 0 0;font-size:11px;line-height:1.6;color:#64748B;letter-spacing:-.01em}
+.rel{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:6px;cursor:pointer}
+.rel .no{font-size:9.5px;color:#8496AD;flex:none;letter-spacing:0;font-weight:600}
+.rel .ti{flex:1;min-width:0;font-size:11.5px;font-weight:600;color:#1B2942;letter-spacing:-.02em;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rel .chev{color:#CBD5E1;flex:none}
+.pfoot{position:sticky;bottom:0;margin-top:auto;padding:11px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,.75),#fff 42%);border-top:1px solid #F4F7FB;flex:none}
+.btn{width:100%;border:0;border-radius:12px;padding:13px;font-size:13px;font-weight:700;letter-spacing:-.02em;background:var(--navy);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn.saved{background:#EFF4FF;color:var(--blue-d)}
+.disc{font-size:10px;line-height:1.65;color:#9AA8BB;margin:22px 2px 0;letter-spacing:-.005em}
+
+/* ---------- iOS Safari: 16px 미만 입력칸은 포커스 시 화면이 확대되므로 모바일에서만 16px ---------- */
+@media(max-width:899px){
+  .searchbox input{font-size:16px}
+}
+
+/* ---------- desktop ---------- */
+@media(min-width:900px){
+  .shell{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1360px;margin:0 auto}
+  .topbar{display:none}
+  .side{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:22px 18px;border-right:1px solid var(--line2);background:#FBFCFE}
+  .side .brand{margin-bottom:26px}
+  .side .navlbl{font-size:9.5px;font-weight:800;color:#A5B3C6;letter-spacing:.08em;margin:0 0 8px 4px}
+  .snav{display:flex;flex-direction:column;gap:2px;margin-bottom:26px}
+  .snav button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:9px 10px;border-radius:9px;font-size:12.5px;font-weight:600;color:#5B6B82;cursor:pointer;text-align:left;letter-spacing:-.02em}
+  .snav button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(15,23,42,.07),0 6px 16px -12px rgba(15,23,42,.5)}
+  .snav .bdg{margin-left:auto;min-width:17px;height:17px;border-radius:99px;background:#EEF3FA;color:#5B6B82;font-size:9.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+  .tlist{display:flex;flex-direction:column;gap:3px}
+  .tlist button{border:0;background:none;text-align:left;padding:9px 10px;border-radius:10px;cursor:pointer;color:#5B6B82}
+  .tlist button.on{background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.07),0 6px 16px -12px rgba(15,23,42,.5)}
+  .tlist b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;color:#1B2942}
+  .tlist span{display:block;font-size:10px;color:#94A3B8;margin-top:2px;letter-spacing:0}
+  .sidefoot{margin-top:auto;border-top:1px solid var(--line2);padding-top:14px;font-size:10px;color:#9AA8BB;line-height:1.6}
+  main{max-width:none;margin:0;padding:30px 34px 60px;display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:26px;align-items:start}
+  .colmain{min-width:0}
+  .rail{position:sticky;top:30px}
+  .segwrap{margin:0 0 20px;padding:0;top:0;background:none;max-width:560px}
+  .hero{padding:26px 26px 22px;border-radius:22px}
+  .hero h2{font-size:24px;max-width:520px}
+  .hero .lead{max-width:560px;font-size:13px}
+  .journey{max-width:720px}
+  .pillars{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .item .sm{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45;margin-top:4px}
+  .item{align-items:flex-start;padding:12px 0}
+  .item .chev{margin-top:2px}
+  .pillar{display:flex;flex-direction:column}
+  .hero .stats{max-width:420px}
+  .tabbar{display:none}
+  .panel{left:auto;right:26px;bottom:26px;top:auto;width:580px;max-height:84vh;border-radius:20px;transform:translateY(104%)}
+  .sheet.open .panel{transform:translateY(0)}
+  .rail .doc{margin-top:8px}
+  .railbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .railbox .rh{font-size:11px;font-weight:800;color:#41506A;letter-spacing:.01em;margin-bottom:2px}
+  .rail .rlist{margin-top:10px}
+  .ritem{display:flex;gap:9px;padding:10px 0;border-top:1px solid #F3F7FB;cursor:pointer;align-items:flex-start;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+  .ritem:first-child{border-top:0}
+  .ritem .dt{font-size:9.5px;color:#94A3B8;flex:none;width:44px;padding-top:2px;letter-spacing:0}
+  .ritem .tt{font-size:11px;font-weight:600;color:#25344C;line-height:1.45;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .metabox{margin-top:14px;background:linear-gradient(160deg,#101B30,#0F172A);border-radius:16px;padding:16px;color:#fff}
+  .metabox b{font-size:11px;font-weight:700}
+  .metabox p{font-size:10.5px;color:#9FB0C7;line-height:1.65;margin:6px 0 0}
+  .metabox .row{display:flex;justify-content:space-between;font-size:10px;color:#8FA1B8;margin-top:11px;border-top:1px solid rgba(255,255,255,.08);padding-top:9px}
+  .shead{margin-top:26px}
+  .disc{max-width:720px}
+}
+@media(min-width:1240px){
+  .hero h2{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark">Rx</div>
+      <div><strong>의약품 심사 맵</strong><span>심사 × 안내서 매핑</span></div>
+    </div>
+    <p class="navlbl">WORKSPACE</p>
+    <nav class="snav" id="snav"></nav>
+    <p class="navlbl">품목 유형</p>
+    <div class="tlist" id="tlist"></div>
+    <div class="sidefoot">
+      데이터 기준일<br><b style="color:#5B6B82">2026.12.14</b> · 식약처 민원인안내서<br>v1
+    </div>
+  </aside>
+
+  <div>
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">
+          <div class="mark">Rx</div>
+          <div><strong>의약품 심사 맵</strong><span>심사 × 안내서 매핑</span></div>
+        </div>
+        <button class="iconbtn" id="topsearch" aria-label="안내서 검색"></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="colmain">
+        <div class="segwrap"><div class="seg" id="seg"></div></div>
+        <section id="view-map"></section>
+        <section id="view-docs" hidden></section>
+        <section id="view-mine" hidden></section>
+      </div>
+      <aside class="rail" id="rail"></aside>
+    </main>
+  </div>
+</div>
+
+<nav class="tabbar" id="tabbar"></nav>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+
+<script>
+/* ============ icons ============ */
+const IC={
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-3.6-3.6"/>',
+ close:'<path d="M18 6 6 18M6 6l12 12"/>',
+ chev:'<path d="m9 18 6-6-6-6"/>',
+ shield:'<path d="M12 21s7-3.6 7-9.2V5.6L12 2.5 5 5.6v6.2C5 17.4 12 21 12 21Z"/><path d="m9 11.6 2.1 2.1 4-4"/>',
+ beaker:'<path d="M7.5 3h9M10 3v6.3L6.1 17.6A2.4 2.4 0 0 0 8.3 21.2h7.4a2.4 2.4 0 0 0 2.2-3.6L14 9.3V3"/><path d="M7.8 14.6h8.4"/>',
+ factory:'<path d="M3 21V10.6l5.4 3.2v-3.2L14 13.8V7l7 4.1V21z"/><path d="M7.4 21v-3.4M12.4 21v-3.4M17.4 21v-3.4"/>',
+ book:'<path d="M5 4.6A2.6 2.6 0 0 1 7.6 2H19v20H7.6A2.6 2.6 0 0 1 5 19.4z"/><path d="M5 17.6h14"/><path d="M9 6.6h6M9 10h5"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.2" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="18" r="1.1" fill="currentColor" stroke="none"/>',
+ map:'<path d="m12 2.5 9 4.7v9.6l-9 4.7-9-4.7V7.2z"/><path d="m3 7.2 9 4.7 9-4.7M12 11.9v9.6"/>',
+ check:'<path d="m5 12.5 4.6 4.6L19 7.2"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11.2v5M12 8.1h.01"/>',
+ layers:'<path d="m12 2.8 8.6 4.6L12 12 3.4 7.4z"/><path d="m3.4 12.2 8.6 4.6 8.6-4.6"/><path d="m3.4 16.8 8.6 4.6 8.6-4.6"/>'
+};
+const ico=(n,s=18)=>'<svg class="i" viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true">'+IC[n]+'</svg>';
+
+/* ============ data ============ */
+const PILLARS={
+ efficacy:{name:'안전성·유효성',en:'Efficacy & Safety',icon:'shield',color:'#2563EB',tint:'#EFF4FF',desc:'비임상·임상, 동등성, 위해성관리'},
+ quality:{name:'품질 · 기시법',en:'Quality / CMC',icon:'beaker',color:'#0D9488',tint:'#ECFDF8',desc:'기준및시험방법, 안정성, 불순물'},
+ gmp:{name:'GMP',en:'Manufacturing',icon:'factory',color:'#4338CA',tint:'#F0F1FE',desc:'적합판정, 데이터완전성, 밸리데이션'}
+};
+const STATUS={required:{label:'필수',cls:'st-req',dot:'req'},partial:{label:'일부 · 차등',cls:'st-par',dot:'par'},exempt:{label:'면제',cls:'st-ex',dot:'ex'}};
+
+const TYPES={
+ generic:{
+   label:'제네릭',full:'제네릭 (동등성 입증)',sub:'동등성 입증',en:'Generic / AB-rated',
+   headline:'대조약과 동등성을 입증하면 <span class="nw">안전성·유효성</span> 심사를 갈음합니다',
+   lead:'생물학적동등성(또는 이화학적동등성) 자료가 안유 심사를 대신합니다. 실제 심사 무게중심은 동등성 자료의 적합성, 기준및시험방법, 사전 GMP 적합판정입니다.',
+   basis:['약사법 제42조','안전규칙 제24조','동등성시험기준(고시)'],
+   journey:['사전검토','동등성시험','품질(기시법)','사전 GMP','품목허가','시판후 관리'],
+   now:3
+ },
+ submitted:{
+   label:'자료제출의약품',full:'자료제출의약품',sub:'변경 · 추가 자료',en:'Hybrid / Data-submitted',
+   headline:'기허가 품목과 달라진 범위만큼만 안유 자료를 냅니다',
+   lead:'염·이성체·함량·투여경로 변경, 복합제 등은 변경 항목에 따라 독성·임상 자료의 면제와 제출 범위가 갈립니다. 브릿지 근거 설계가 심사 결과를 좌우합니다.',
+   basis:['약사법 제42조','심사규정 제25조','CTD 규정 제6조'],
+   journey:['사전검토','변경항목 판단','브릿지·임상','품질(불순물·용출)','사전 GMP','품목허가','재심사·PMS'],
+   now:2
+ },
+ improved:{
+   label:'개량신약',full:'개량신약',sub:'유용성 · 진보성',en:'Improved New Drug',
+   headline:'<span class="nw">자료제출 요건</span>에 <span class="nw">임상적 유용성·진보성</span> 입증을 더합니다',
+   lead:'개량신약은 자료제출의약품 요건에 더해 개량의 임상적 유용성과 진보성을 입증해야 합니다. 가교시험·임상 설계와 함께 우선심사, 재심사(PMS) 전략을 초기에 묶어 설계합니다.',
+   basis:['약사법 제42조','심사규정 제25조','시판후 안전관리'],
+   journey:['사전검토','가교·임상 설계','유용성·진보성','품질(제형)','사전 GMP','우선심사·허가','재심사(PMS)'],
+   now:2
+ }
+};
+
+const ITEMS={
+ gen_eff_0:{name:'일반 안전성·유효성 심사',status:'exempt',brief:'동등성 입증 시 비임상·임상 자료 제출 면제',
+   basis:[['법률','약사법 제42조'],['고시','심사규정 제25조']],
+   guides:['g4'],
+   check:['면제 사유 확인(동등성 입증 대상 여부)','적응증·용법·용량이 대조약과 동일한지 확인','동등성 입증 범위에서 빠지는 적응증 유무'],
+   refusal:[['적응증 추가','대조약에 없는 적응증을 추가하면 면제가 적용되지 않습니다.'],['용법·용량 변경','용법·용량이 달라지면 별도 안유 자료가 필요합니다.']]},
+ gen_eff_1:{name:'생물학적동등성시험',status:'required',brief:'대조약 대비 AUC·Cmax 90% CI 80~125% 입증',
+   basis:[['법률','약사법 제42조'],['총리령','안전규칙 제24조'],['고시','의약품동등성시험기준']],
+   guides:['g1','g2'],
+   check:['대조약 선정 사유서(신약 지정 이력·함량 일치)','생동성시험 계획서 및 IRB 승인 문서','피험자 수 산출 근거와 통계 분석 계획','개체별 혈중농도 데이터·AUC/Cmax 산출표'],
+   refusal:[['대조약 선정 오류','신약 지정 이후 허가된 동일 함량 품목이 아니면 자료 전체가 보완 대상이 됩니다.'],['식후시험 생략 근거 부족','고지방 식후시험은 원칙적으로 필수이며, 생략 시 용출·용해도 근거를 먼저 제시해야 합니다.'],['분석법 밸리데이션 누락','생체시료 분석법 밸리데이션 자료가 없으면 시험 결과 자체가 인정되지 않습니다.']]},
+ gen_eff_2:{name:'이화학적동등성 · 비교용출',status:'partial',brief:'생동성 갈음 대상일 때 용출 프로파일로 동등성 입증',
+   basis:[['고시','의약품동등성시험기준'],['총리령','안전규칙 제24조']],
+   guides:['g1'],
+   check:['pH 1.2·4.0·6.8 3개 매체 용출 프로파일','f2 유사성 인자 50 이상 산출 근거','생동성시험 갈음 사유서(대상·함량)','12개 단위 이상 측정 원자료'],
+   refusal:[['매체 선택','생리적 pH 범위를 벗어난 임의 매체만으로는 동등성을 인정받기 어렵습니다.'],['f2 계산 부적합','변동계수 기준을 넘는 데이터로 계산한 f2 값은 인정되지 않습니다.']]},
+ gen_eff_3:{name:'위해성관리계획(RMP)',status:'partial',brief:'성분·제형 특성상 RMP 대상이면 허가 시 함께 제출',
+   basis:[['총리령','안전규칙 제24조'],['안내서','위해성관리계획 작성 가이드라인']],
+   guides:['g10'],
+   check:['안전성 검토 항목표(식별된 위험)','국내·해외 시판후 부작용 자료','위험 최소화 조치 및 추적 계획'],
+   refusal:[['국내 자료 미반영','해외 RMP만 제출하면 국내 사용 실태가 반영되지 않아 보완됩니다.']]},
+ gen_qua_1:{name:'기준 및 시험방법 (CTD 3.2.P.5)',status:'required',brief:'원료·완제의 기시법을 CTD 3부 구조로 제출',
+   basis:[['고시','심사규정 제6조(CTD)'],['총리령','안전규칙 제24조'],['안내서','CTD 해설서']],
+   guides:['g4','g5'],
+   check:['완제 3.2.P.5.1~5.6 작성','시험방법 밸리데이션(특이성·직선성·정밀성)','공정서 수재 품목은 적용 공정서·시험항 명시','표준품·시약 관리 자료'],
+   refusal:[['밸리데이션 항목 누락','함량·유연물질 시험법의 특이성이나 정밀성 항목이 빠지면 보완됩니다.'],['공정서 이탈 표기','공정서와 다른 시험법을 쓰면서 사유·비교 자료가 없으면 반려 사유가 됩니다.']]},
+ gen_qua_2:{name:'안정성시험 자료',status:'required',brief:'장기·가속 6개월 이상, 포장단위별 제출',
+   basis:[['고시','의약품등 안정성시험기준'],['총리령','안전규칙 제24조']],
+   guides:['g3'],
+   check:['장기(25℃/60%RH)·가속(40℃/75%RH) 6개월 자료','포장재질·포장단위별 시험 설계','유연물질·용출 등 시험항목 선정 근거','시판 후 안정성시험 계획'],
+   refusal:[['포장단위 누락','포장단위가 다른 제품의 안정성 자료로 갈음하면 보완 대상입니다.'],['가속 6개월 미충족','가속 조건 6개월 자료 없이 유효기간을 설정하면 인정되지 않습니다.']]},
+ gen_qua_3:{name:'유연물질 · 잔류용매',status:'required',brief:'ICH Q3A/B·Q3C 기준 관리와 독성 한도 근거',
+   basis:[['총리령','안전규칙 제24조'],['ICH','Q3A / Q3B / Q3C']],
+   guides:['g4','g6'],
+   check:['확인된·미확인 유연물질 목록과 한도','잔류용매 3종 분류별 시험 결과','유전독성 불순물 구조검토(해당 시)','원료 제조공정 유래 불순물 검토'],
+   refusal:[['한도 초과 미설명','규격을 넘는 불순물의 독성 근거가 없으면 보완이 반복됩니다.'],['유전독성 검토 누락','구조경보 불순물 검토 없이 시험항목만 제출하면 인정되지 않습니다.']]},
+ gen_gmp_1:{name:'제조·품질관리기준 적합판정',status:'required',brief:'품목 사전 GMP 평가 적합판정으로 허가가 완결',
+   basis:[['법률','약사법 제38조의2'],['총리령','안전규칙 제48조'],['고시','제조 및 품질관리에 관한 규정']],
+   guides:['g12','g11'],
+   check:['제조소 사전 GMP 평가 신청·일정 확보','4대 기준서(제조·품질관리 등) 최신화','밸리데이션 종합보고서(공정·세척·분석)','자체실사 결과와 시정조치 기록'],
+   refusal:[['평가 일정 미확보','사전 GMP 평가 전 허가 심사만 진행되면 허가가 보류됩니다.'],['기준서 미반영','데이터 완전성 등 최신 평가기준이 기준서에 반영되지 않으면 부적합 사유가 됩니다.']]},
+ gen_gmp_2:{name:'데이터 완전성 (DI)',status:'required',brief:'ALCOA+ 관리체계와 점검기록(audit trail) 확보',
+   basis:[['법률','약사법 제38조'],['총리령','안전규칙 제48조'],['지침','의약품 제조업체 DI 평가지침']],
+   guides:['g12','g11'],
+   check:['컴퓨터화 시스템 접근권한·계정 관리','점검기록(audit trail) 활성화·보존','원자료(raw data) 보관·재구성 가능성','전 직원 DI 교육 기록'],
+   refusal:[['시험 데이터 재구성 불가','결과값만 있고 메타데이터·점검기록이 없으면 자료로 인정되지 않습니다.'],['계정 공용 사용','공용 계정으로 생성된 시험 데이터는 조작 의심으로 관리 대상이 됩니다.']]},
+ gen_gmp_3:{name:'세척 · 공정 밸리데이션',status:'partial',brief:'교차오염 위험 품목은 세척밸리데이션 추가',
+   basis:[['총리령','안전규칙 제48조'],['고시','제조 및 품질관리에 관한 규정']],
+   guides:['g12'],
+   check:['최악 조건 선정 근거','잔류 허용한도(MACO) 산출','세척 후 시험법·회수율 자료'],
+   refusal:[['MACO 산출 근거 부재','허용한도 산출 근거가 없으면 세척 검증 결과가 인정되지 않습니다.']]},
+
+ sub_eff_1:{name:'브릿지 임상 · 생체이용률',status:'required',brief:'변경 전후 제형의 노출 차이를 임상 또는 BA로 연결',
+   basis:[['법률','약사법 제42조'],['총리령','안전규칙 제24조'],['고시','심사규정 제25조']],
+   guides:['g1','g4'],
+   check:['변경 항목별 브릿지 전략서','생체이용률 또는 임상 비교 자료','용량·노출 비교와 안전성 범위 검토','변경 전 제품의 허가·사용 자료'],
+   refusal:[['브릿지 근거 부족','변경 범위에 비해 연결 자료가 부족하면 임상 재실시 요구로 이어집니다.'],['노출 차이 미평가','AUC 변화가 있는데 안전성 영향 검토가 없으면 보완됩니다.']]},
+ sub_eff_2:{name:'독성 · 비임상 변경 범위',status:'partial',brief:'염·이성체·투여경로 변경 시 필요한 독성 자료만 선별',
+   basis:[['법률','약사법 제42조'],['총리령','안전규칙 제24조']],
+   guides:['g4'],
+   check:['변경 항목별 비임상 면제 근거','염·이성체 전환에 따른 독성 비교','투여경로 변경 시 자극성·국소시험'],
+   refusal:[['면제 근거 미제시','면제 사유를 문서화하지 않으면 전 항목 제출 요구로 돌아옵니다.']]},
+ sub_eff_3:{name:'위해성관리계획(RMP)',status:'partial',brief:'변경으로 새로운 위험이 생기면 RMP 갱신 필요',
+   basis:[['총리령','안전규칙 제24조'],['안내서','위해성관리계획 작성 가이드라인']],
+   guides:['g10'],
+   check:['변경 후 이상사례 검토','RMP 갱신 필요성 판단서','추가 시판후 조사 계획'],
+   refusal:[['갱신 판단 누락','위험 프로파일 변화가 있는데 RMP 갱신 판단이 없으면 보완됩니다.']]},
+ sub_qua_1:{name:'불순물 프로파일 (염·이성체)',status:'required',brief:'합성경로 변경에 따른 신규 불순물 관리',
+   basis:[['총리령','안전규칙 제24조'],['ICH','Q3A / Q3B'],['고시','심사규정 제6조']],
+   guides:['g4','g6'],
+   check:['신규 불순물 구조·독성 검토','규격·시험법 추가와 밸리데이션','배치 분석 결과 3배치 이상','유전독성 구조경보 검토'],
+   refusal:[['신규 불순물 미규격화','공정 변경으로 생성된 불순물이 규격에 없으면 보완됩니다.'],['3배치 미충족','공정 타당성은 최소 3배치 결과로 입증해야 합니다.']]},
+ sub_qua_2:{name:'용출 비교 · 제형 동등성',status:'required',brief:'변경 전후 제형의 용출 거동 비교',
+   basis:[['고시','의약품동등성시험기준'],['총리령','안전규칙 제24조']],
+   guides:['g1'],
+   check:['변경 전후 용출 프로파일 비교','f2 산출 또는 동등성 판정 근거','함량·제형 변경에 따른 시험항목 조정'],
+   refusal:[['비교 대상 부재','변경 전 제품 자료 없이 동등성을 주장하면 인정되지 않습니다.']]},
+ sub_qua_3:{name:'안정성시험 자료',status:'required',brief:'변경 항목에 맞춘 안정성 자료 재산출',
+   basis:[['고시','의약품등 안정성시험기준']],
+   guides:['g3'],
+   check:['변경 후 6개월 장기·가속 자료','포장 변경 시 포장단위별 자료','유효기간 재설정 근거'],
+   refusal:[['변경 전 자료 갈음','제형·포장이 바뀌었는데 기존 안정성 자료로 갈음하면 보완됩니다.']]},
+ sub_gmp_1:{name:'변경 공정 밸리데이션',status:'required',brief:'변경된 제조공정의 재현성과 관리전략 입증',
+   basis:[['법률','약사법 제38조'],['총리령','안전규칙 제48조']],
+   guides:['g13','g12'],
+   check:['변경 공정 흐름도·관리항목','3배치 공정 밸리데이션','변경관리 문서(리스크 평가)','허가 후 변경관리 절차 반영'],
+   refusal:[['변경관리 문서 미비','리스크 평가 없는 변경은 중요변경으로 간주되어 심사가 지연됩니다.']]},
+ sub_gmp_2:{name:'데이터 완전성 (DI)',status:'required',brief:'변경 공정의 기록·점검기록 체계 유지',
+   basis:[['법률','약사법 제38조'],['지침','의약품 제조업체 DI 평가지침']],
+   guides:['g12'],
+   check:['신규 설비 컴퓨터시스템 밸리데이션','점검기록·전자서명 적용','변경 공정 담당자 교육'],
+   refusal:[['설비 검증 누락','신규 설비의 CSV 자료가 없으면 데이터 신뢰성을 인정받기 어렵습니다.']]},
+ sub_gmp_3:{name:'세척밸리데이션',status:'partial',brief:'복합제·고활성 성분은 교차오염 평가 필수',
+   basis:[['총리령','안전규칙 제48조']],
+   guides:['g12'],
+   check:['교차오염 위험 평가','MACO 및 세척 검증','전용설비 필요성 검토'],
+   refusal:[['교차오염 평가 생략','고활성·감작성 성분인데 평가가 없으면 부적합 사유입니다.']]},
+
+ imp_eff_1:{name:'임상적 유용성 입증',status:'required',brief:'기존 치료 대비 임상적 이점을 정량적으로 제시',
+   basis:[['법률','약사법 제42조'],['고시','심사규정 제25조']],
+   guides:['g10','g4'],
+   check:['비교 임상 또는 유효성·안전성 개선 자료','복약순응도·편의성 개선 근거','기존 치료제 대비 이점 정량화','국내 환자군 적용 근거'],
+   refusal:[['유용성 정성적 서술','정량적 이점 없이 편리하다는 서술만으로는 인정되지 않습니다.'],['비교군 부적절','허가된 표준요법이 아닌 비교군을 쓰면 유용성 판단이 어렵습니다.']]},
+ imp_eff_2:{name:'진보성 (개량 정도) 자료',status:'required',brief:'제형·용법·효능 개량의 기술적 진보성을 증명',
+   basis:[['고시','심사규정 제25조'],['법률','약사법 제42조']],
+   guides:['g4'],
+   check:['개량 기술의 차별점 기술서','특허·선행기술 조사','개량 전후 성능 비교 데이터'],
+   refusal:[['단순 제형 변경','진보성 근거 없이 제형만 바꾼 경우 자료제출의약품으로 재분류될 수 있습니다.']]},
+ imp_eff_3:{name:'가교시험 · 임상 설계',status:'required',brief:'기존 허가 자료와 개량 제품을 잇는 가교 근거',
+   basis:[['법률','약사법 제42조'],['총리령','안전규칙 제24조']],
+   guides:['g1','g4'],
+   check:['가교 전략서(용량·노출·적응증)','필요 임상 단계 판단 근거','PK/PD 모델링 자료(해당 시)'],
+   refusal:[['가교 범위 오판','적응증 확대를 가교만으로 처리하면 임상 추가 요구가 나옵니다.']]},
+ imp_qua_1:{name:'개량 제형 품질 · 용출',status:'required',brief:'서방·구강붕해 등 제형에 맞춘 규격 설계',
+   basis:[['고시','심사규정 제6조(CTD)'],['총리령','안전규칙 제24조']],
+   guides:['g4','g6','g7'],
+   check:['제형 특화 시험항목(용출·붕해·함량균일성)','용출 규격 설정 근거','공정 관리전략(CMA/CPP)','AI·모델링 활용 시 검증 자료'],
+   refusal:[['규격 근거 부재','용출 규격을 임상 결과와 연결하지 않으면 보완됩니다.']]},
+ imp_qua_2:{name:'안정성시험 자료',status:'required',brief:'개량 제형의 물성 변화까지 포함한 안정성 자료',
+   basis:[['고시','의약품등 안정성시험기준']],
+   guides:['g3'],
+   check:['장기·가속 6개월, 제형 물성 포함','포장단위·사용방법별 설계','시판 후 안정성 계획'],
+   refusal:[['물성 항목 누락','서방제형인데 용출 변화를 안정성 항목에 넣지 않으면 보완됩니다.']]},
+ imp_qua_3:{name:'제형 특화 시험법',status:'partial',brief:'신규 제형에 필요한 시험법 밸리데이션 추가',
+   basis:[['고시','심사규정 제6조'],['ICH','Q2(R2)']],
+   guides:['g4'],
+   check:['시험법 밸리데이션(특이성·정확성)','대체법 사용 시 동등성 자료','표준품 관리'],
+   refusal:[['밸리데이션 미완','신규 시험법의 밸리데이션 없이 규격만 제출하면 인정되지 않습니다.']]},
+ imp_gmp_1:{name:'신규 공정 밸리데이션',status:'required',brief:'개량 제형의 신규 공정·설비 적합성 입증',
+   basis:[['법률','약사법 제38조'],['총리령','안전규칙 제48조']],
+   guides:['g12'],
+   check:['공정 밸리데이션 3배치','신규 설비 적격성 평가(DQ/IQ/OQ/PQ)','공정 관리전략 문서'],
+   refusal:[['적격성 평가 누락','신규 설비의 IQ/OQ/PQ 없이 밸리데이션 결과만 제출하면 부적합입니다.']]},
+ imp_gmp_2:{name:'데이터 완전성 (DI)',status:'required',brief:'개량 공정의 전자기록·점검기록 신뢰성 확보',
+   basis:[['법률','약사법 제38조'],['지침','의약품 제조업체 DI 평가지침']],
+   guides:['g12','g11'],
+   check:['컴퓨터화 시스템 밸리데이션','점검기록·전자서명','DI 교육·자체실사'],
+   refusal:[['전자기록 신뢰성','타임스탬프·점검기록이 없으면 전자 데이터로 인정되지 않습니다.']]},
+ imp_gmp_3:{name:'디지털 품질관리 · 전자기록',status:'partial',brief:'전자 배치기록 도입 시 평가 범위·자료 요건 검토',
+   basis:[['총리령','안전규칙 제48조'],['지침','데이터 완전성 평가지침']],
+   guides:['g12','g7'],
+   check:['전자 배치기록(EBR) 운영 자료','데이터 흐름도·시스템 목록','디지털 전환 로드맵'],
+   refusal:[['시스템 목록 미비','데이터 흐름도와 시스템 목록이 없으면 컴퓨터화 시스템 평가가 진행되지 않습니다.']]}
+};
+
+TYPES.generic.matrix={
+ efficacy:{status:'partial',note:'안유 심사는 원칙적으로 면제. 동등성 입증 자료가 그 자리를 대신합니다.',ids:['gen_eff_0','gen_eff_1','gen_eff_2','gen_eff_3']},
+ quality:{status:'required',note:'CTD 3부 기준으로 기시법·안정성·불순물을 전면 심사합니다.',ids:['gen_qua_1','gen_qua_2','gen_qua_3']},
+ gmp:{status:'required',note:'품목 사전 GMP 적합판정 전에는 허가가 완결되지 않습니다.',ids:['gen_gmp_1','gen_gmp_2','gen_gmp_3']}
+};
+TYPES.submitted.matrix={
+ efficacy:{status:'required',note:'변경 항목별로 면제·제출 범위가 갈립니다. 브릿지 근거가 핵심.',ids:['sub_eff_1','sub_eff_2','sub_eff_3']},
+ quality:{status:'required',note:'염·이성체·제형 변경에 따른 불순물과 용출을 다시 세웁니다.',ids:['sub_qua_1','sub_qua_2','sub_qua_3']},
+ gmp:{status:'required',note:'변경 공정의 밸리데이션과 변경관리 문서가 함께 심사됩니다.',ids:['sub_gmp_1','sub_gmp_2','sub_gmp_3']}
+};
+TYPES.improved.matrix={
+ efficacy:{status:'required',note:'자료제출 요건에 유용성·진보성 입증이 더해집니다.',ids:['imp_eff_1','imp_eff_2','imp_eff_3']},
+ quality:{status:'required',note:'개량 제형의 규격·용출·안정성을 임상 결과와 연결합니다.',ids:['imp_qua_1','imp_qua_2','imp_qua_3']},
+ gmp:{status:'required',note:'신규 공정·설비 적격성과 데이터 신뢰성을 평가합니다.',ids:['imp_gmp_1','imp_gmp_2','imp_gmp_3']}
+};
+
+const GUIDES=[
+ {id:'g6',no:'안내서-1570-01',title:'합성 펩타이드 의약품 품질 가이드라인',date:'2026.12.14',iso:'2026-12-14',pillar:'quality',types:['submitted','improved'],dept:'의약품심사부',tags:['펩타이드','불순물'],isNew:true,
+  summary:'합성 펩타이드 의약품의 품질 평가 시 고려사항을 정리한 안내서. 서열 확인, 불순물 관리, 공정 관리 등 펩타이드 특화 기준을 제시합니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=16048'},
+ {id:'g7',no:'안내서-1569-01',title:'인공지능(AI)을 활용한 의약품 개발 시 고려사항',date:'2026.12.11',iso:'2026-12-11',pillar:'quality',types:['generic','submitted','improved'],dept:'의약품심사부',tags:['AI','모델링'],isNew:true,
+  summary:'AI를 의약품 개발·제조에 활용할 때의 자료 요건과 모델 검증·문서화 고려사항을 설명합니다. 개발 단계별 신뢰성 확보 방향을 다룹니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=16047'},
+ {id:'g8',no:'안내서-0324-02',title:'유전자재조합의약품의 품질·안전성 및 유효성 평가 가이드라인',date:'2026.12.10',iso:'2026-12-10',pillar:'efficacy',types:[],dept:'바이오의약품',tags:['바이오','평가원칙'],isNew:true,
+  summary:'유전자재조합의약품의 품질·안전성·유효성 평가 원칙을 제시한 기본 가이드라인. 바이오의약품 심사 참고용입니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=16046'},
+ {id:'g9',no:'안내서-1568-01',title:'유전자재조합의약품 심사 사례집',date:'2026.12.10',iso:'2026-12-10',pillar:'efficacy',types:[],dept:'바이오의약품',tags:['사례집','보완'],isNew:true,
+  summary:'유전자재조합의약품 심사에서 실제 보완·반려 사례를 유형별로 정리한 사례집입니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=16045'},
+ {id:'g10',no:'안내서-1441-02',title:'의약품 시판 후 안전관리제도 질의응답집',date:'2026.12.01',iso:'2026-12-01',pillar:'efficacy',types:['generic','submitted','improved'],dept:'의약품관리과',tags:['재심사','RMP','PMS'],
+  summary:'재심사, 정기적 안전성 보고, 위해성관리계획 등 시판 후 안전관리제도 운영에 관한 질의응답입니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=16034'},
+ {id:'g1',no:'안내서-0203-07',title:'의약품동등성시험 가이드라인',date:'2026.10.27',iso:'2026-10-27',pillar:'efficacy',types:['generic','submitted'],dept:'약효동등성과',tags:['생동성','비교용출'],
+  summary:'의약품동등성시험기준의 개정 사항과 최신 심사 방향을 반영한 실무 해설. 대조약 선정, 생동성·비교용출 시험 설계와 판정 기준을 다룹니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=15973'},
+ {id:'g3',no:'안내서-0220-04',title:'「의약품등 안정성시험기준」 질의응답집',date:'2026.06.29',iso:'2026-06-29',pillar:'quality',types:['generic','submitted','improved'],dept:'의약품규격과',tags:['안정성','포장단위'],
+  summary:'안정성시험기준 개정과 제네릭 안정성 자료 제출 확대에 따른 질의응답. 포장재질·포장단위별 자료 요건을 명확히 합니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=15882'},
+ {id:'g13',no:'민원인안내서',title:'의약품 허가 후 제조방법 변경관리 가이드라인',date:'2024.12',iso:'2024-12-31',pillar:'gmp',types:['submitted','improved'],dept:'의약품심사부',tags:['변경관리','CTD'],
+  summary:'허가 후 제조방법 변경 유형별 필요 서류와 CTD 변경관리 절차를 안내합니다.',url:'https://www.mfds.go.kr/brd/m_1060/list.do'},
+ {id:'g2',no:'안내서-1375-01',title:'의약품동등성시험 질의응답집',date:'2024.09.30',iso:'2024-09-30',pillar:'efficacy',types:['generic'],dept:'약효동등성과',tags:['생동성','Q&A'],
+  summary:'생동성 시험에서 자주 문의되는 항목(대조약, 피험자 수, 식후시험, 재시험)을 Q&A로 정리했습니다.',url:'https://www.mfds.go.kr/brd/m_1060/list.do'},
+ {id:'g5',no:'안내서-0223-05',title:'제네릭의약품 국제공통기술문서(CTD) 질의응답집',date:'2024.09.30',iso:'2024-09-30',pillar:'quality',types:['generic'],dept:'의약품심사부',tags:['CTD','제네릭'],
+  summary:'제네릭 CTD 작성 시 3.2.S·3.2.P 작성법과 생동성 자료 첨부 방식에 대한 질의응답입니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=15522'},
+ {id:'g14',no:'민원인안내서',title:'완제의약품 중심 허가 운영 관리방안 관련 질의응답집',date:'2023.08',iso:'2023-08-31',pillar:'quality',types:['submitted','improved'],dept:'의약품심사부',tags:['연계심사','허가운영'],
+  summary:'완제의약품 중심 허가·심사 운영 방안과 원료-완제 연계 심사에 관한 질의응답입니다.',url:'https://www.mfds.go.kr/brd/m_1060/list.do'},
+ {id:'g11',no:'안내서-1269-01',title:'첨단바이오의약품 데이터 완전성 안내서',date:'2023.01.31',iso:'2023-01-31',pillar:'gmp',types:[],dept:'첨단바이오의약품TF',tags:['DI','ALCOA+'],
+  summary:'첨단바이오의약품 제조소가 이행해야 하는 데이터 완전성(ALCOA+) 관리 기준을 설명합니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=15182'},
+ {id:'g12',no:'행정지침',title:'의약품 제조업체 데이터 완전성(DI) 평가지침',date:'2020.10.29',iso:'2020-10-29',pillar:'gmp',types:['generic','submitted','improved'],dept:'의약품품질과',tags:['DI','사전 GMP'],
+  summary:'사전·사후 GMP 평가에 적용되는 데이터 완전성 평가항목과 기준서 반영 요구사항을 정리한 행정지침입니다.',url:'https://www.mfds.go.kr/brd/m_1060/list.do'},
+ {id:'g4',no:'안내서-0194-02',title:'의약품 국제공통기술문서(CTD) 해설서',date:'2020.11.03',iso:'2020-11-03',pillar:'quality',types:['generic','submitted','improved'],dept:'의약품심사부',tags:['CTD','3부'],
+  summary:'CTD 2~5부 작성 원칙과 제출 범위를 설명하는 기본 해설서. 품질평가자료(3부) 구조를 잡는 데 쓰입니다.',url:'https://www.mfds.go.kr/brd/m_1060/view.do?seq=14672'},
+ {id:'g15',no:'안내서-0215-01',title:'의약품 국제공통기술문서 가이드라인 해설서(품질)',date:'2017.06.01',iso:'2017-06-01',pillar:'quality',types:['generic','submitted','improved'],dept:'의약품심사부',tags:['CTD','품질'],
+  summary:'CTD 3부(품질) 작성 상세 해설. 3.2.S·3.2.P 항목별 기재 요령을 다룹니다.',url:'https://www.mfds.go.kr/brd/m_1060/list.do'}
+];
+
+const REGS=[
+ {id:'r1',no:'법률',title:'약사법',date:'현행',iso:'2000-01-01',kind:'reg',pillar:'all',tags:['제31조','제38조의2','제42조'],
+  summary:'품목허가(제31조), 제조 및 품질관리기준과 적합판정(제38조·제38조의2), 안전성·유효성 심사(제42조)의 상위 근거 법률입니다.'},
+ {id:'r2',no:'총리령',title:'의약품 등의 안전에 관한 규칙',date:'현행',iso:'2000-01-02',kind:'reg',pillar:'all',tags:['제8조','제24조','제48조'],
+  summary:'허가·신고 절차(제8조·제9조), 안유 심사 제출자료(제24조), GMP 준수(제48조)를 정한 총리령입니다.'},
+ {id:'r3',no:'고시',title:'의약품의 품목허가·신고·심사 규정',date:'현행',iso:'2000-01-03',kind:'reg',pillar:'all',tags:['제6조','제25조','별표'],
+  summary:'CTD 작성(제6조), 안전성·유효성 심사 대상(제25조), 제출자료 요건(별표)을 정한 심사 실무 고시입니다.'},
+ {id:'r4',no:'고시',title:'의약품동등성시험기준',date:'현행',iso:'2000-01-04',kind:'reg',pillar:'efficacy',tags:['생동성','판정기준'],
+  summary:'생물학적동등성·이화학적동등성 시험의 대상, 설계, 판정 기준을 정한 고시입니다.'},
+ {id:'r5',no:'고시',title:'의약품등 안정성시험기준',date:'현행',iso:'2000-01-05',kind:'reg',pillar:'quality',tags:['안정성','유효기간'],
+  summary:'장기·가속·가혹 조건 시험 설계와 유효기간 설정 근거를 정한 고시입니다.'},
+ {id:'r6',no:'고시',title:'의약품 제조 및 품질관리에 관한 규정',date:'현행',iso:'2000-01-06',kind:'reg',pillar:'gmp',tags:['GMP','별표'],
+  summary:'의약품 GMP의 세부 기준(별표)과 컴퓨터화 시스템·원료의약품 기준을 정한 고시입니다.'}
+];
+
+/* ============ state ============ */
+const state={type:'generic',view:'map',q:'',f:'all',onlyType:true,saved:new Set(),checked:new Set(),open:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const allGuides=()=>GUIDES.concat(REGS);
+const guideById=id=>allGuides().find(g=>g.id===id);
+const PL=['efficacy','quality','gmp'];
+
+/* ============ 저장 (이 기기의 브라우저에 유지) ============ */
+const STORE_KEY='pharma-map-v1';
+function loadStore(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY);
+    if(!raw)return;
+    const d=JSON.parse(raw)||{};
+    if(Array.isArray(d.saved))d.saved.forEach(id=>{if(ITEMS[id])state.saved.add(id);});
+    if(Array.isArray(d.checked))d.checked.forEach(k=>{
+      const i=String(k).lastIndexOf('_');
+      if(i<1)return;
+      const id=String(k).slice(0,i),n=Number(String(k).slice(i+1));
+      if(ITEMS[id]&&Number.isInteger(n)&&ITEMS[id].check[n]!==undefined)state.checked.add(id+'_'+n);
+    });
+  }catch(e){}
+}
+function saveStore(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({saved:[...state.saved],checked:[...state.checked]}));}catch(e){}
+}
+
+/* ============ nav ============ */
+function renderNav(){
+  const navItems=[['map','심사 맵','map'],['docs','안내서','book'],['mine','내 체크리스트','check']];
+  $('#tabbar').innerHTML=navItems.map(([k,l,ic])=>
+    '<button data-go="'+k+'" class="'+(state.view===k?'on':'')+'">'+ico(ic,20)+'<span>'+l+'</span>'+
+    (k==='mine'&&state.saved.size?'<i class="bdg">'+state.saved.size+'</i>':'')+'</button>').join('');
+  $('#snav').innerHTML=navItems.map(([k,l,ic])=>
+    '<button data-go="'+k+'" class="'+(state.view===k?'on':'')+'">'+ico(ic,17)+l+
+    (k==='mine'&&state.saved.size?'<i class="bdg">'+state.saved.size+'</i>':'')+'</button>').join('');
+  $('#tlist').innerHTML=Object.keys(TYPES).map(k=>
+    '<button data-type="'+k+'" class="'+(state.type===k?'on':'')+'"><b>'+TYPES[k].label+'</b><span>'+TYPES[k].sub+'</span></button>').join('');
+  $('#seg').innerHTML=Object.keys(TYPES).map(k=>
+    '<button data-type="'+k+'" aria-selected="'+(state.type===k)+'">'+TYPES[k].label+'</button>').join('');
+}
+function renderViews(){
+  $('#view-map').hidden=state.view!=='map';
+  $('#view-docs').hidden=state.view!=='docs';
+  $('#view-mine').hidden=state.view!=='mine';
+  $('.rail').style.display=state.view==='map'?'':'none';
+  $('.segwrap').style.display=state.view==='mine'?'none':'';
+}
+function goView(v){
+  state.view=v;renderNav();renderViews();
+  if(v==='map')renderMap(); if(v==='docs')renderDocs(); if(v==='mine')renderMine();
+  window.scrollTo(0,0);
+  $('.colmain').scrollIntoView&&0;
+}
+
+/* ============ map ============ */
+function countStatus(t){
+  const c={required:0,partial:0,exempt:0};
+  PL.forEach(p=>TYPES[t].matrix[p].ids.forEach(id=>c[ITEMS[id].status]++));
+  return c;
+}
+function renderMap(){
+  const t=TYPES[state.type],m=TYPES[state.type].matrix,c=countStatus(state.type);
+  const total=c.required+c.partial+c.exempt;
+  let h='';
+  h+='<section class="hero">';
+  h+='<span class="kicker">'+ico('info',12)+' 2026.12.14 기준 · 식약처 m_1060</span>';
+  h+='<h2>'+t.headline+'</h2>';
+  h+='<p class="lead">'+t.lead+'</p>';
+  h+='<div class="stats">'
+   +'<div class="stat req"><b>'+c.required+'</b><span>필수 항목</span></div>'
+   +'<div class="stat par"><b>'+c.partial+'</b><span>일부·차등</span></div>'
+   +'<div class="stat ex"><b>'+c.exempt+'</b><span>면제</span></div>'
+   +'</div>';
+  h+='<div class="bchips">'+t.basis.map(b=>'<span class="bchip">'+b+'</span>').join('')+'</div>';
+  h+='<div class="journey">'+t.journey.map((s,i)=>{
+      const cls=i<t.now?'done':(i===t.now?'now':'');
+      return '<div class="step '+cls+'"><div class="num">'+(i+1)+'</div><div class="lbl">'+s+'</div></div>';
+    }).join('')+'</div>';
+  h+='</section>';
+
+  h+='<div class="shead"><h3>3대 심사 축</h3><span class="cnt">항목을 누르면 근거·체크리스트</span></div>';
+  h+='<div class="pillars">';
+  PL.forEach(p=>{
+    const pl=PILLARS[p],mx=m[p],st=STATUS[mx.status];
+    h+='<div class="pillar">';
+    h+='<div class="ph"><div class="picon" style="background:'+pl.tint+';color:'+pl.color+'">'+ico(pl.icon,19)+'</div>'
+      +'<div class="tt"><h4>'+pl.name+'</h4><div class="en">'+pl.en+'</div></div>'
+      +'<span class="status '+st.cls+'">'+st.label+'</span></div>';
+    h+='<div class="note">'+mx.note+'</div>';
+    h+='<div class="items">'+mx.ids.map(id=>{
+        const it=ITEMS[id],s2=STATUS[it.status];
+        return '<button class="item" data-item="'+id+'"><span class="sdot '+s2.dot+'"></span>'
+          +'<span class="nm">'+it.name+'<span class="sm">'+it.brief+'</span></span>'
+          +'<span class="chev">'+ico('chev',15)+'</span></button>';
+      }).join('')+'</div>';
+    h+='</div>';
+  });
+  h+='</div>';
+  h+='<p class="disc">법적 근거 표기는 참고용입니다. 실제 제출·심사 판단은 국가법령정보센터와 식약처 최신 고시·안내서 원문을 기준으로 확인해 주세요. 시안 데이터는 m_1060 게시판 2026.12.14 기준 일부를 반영한 샘플입니다.</p>';
+  $('#view-map').innerHTML=h;
+
+  // rail
+  const rec=GUIDES.slice().sort((a,b)=>b.iso.localeCompare(a.iso)).slice(0,6);
+  let r='<div class="railbox"><div class="rh">최근 등록 안내서</div><div class="rlist">';
+  rec.forEach(g=>{
+    r+='<button class="ritem" data-guide="'+g.id+'"><span class="dt">'+g.date.slice(5).replace('.','.')+'</span>'
+      +'<span class="tt">'+g.title+(g.isNew?'':'')+'</span></button>';
+  });
+  r+='</div></div>';
+  r+='<div class="metabox"><b>이 유형의 심사 요약</b><p>'+t.full+' · 필수 '+c.required+'항목, 일부·차등 '+c.partial+'항목. 사전검토에서 유형 판단이 갈리면 이후 제출자료 전체가 달라집니다.</p>'
+    +'<div class="row"><span>연계 안내서</span><span>'+GUIDES.filter(g=>g.types.includes(state.type)).length+'건</span></div>'
+    +'<div class="row"><span>데이터 기준일</span><span>2026.12.14</span></div></div>';
+  $('#rail').innerHTML=r;
+  renderNav();
+}
+
+/* ============ docs ============ */
+function renderDocs(){
+  const t=TYPES[state.type];
+  const filters=[['all','전체'],['efficacy','안전성·유효성'],['quality','품질·기시법'],['gmp','GMP'],['reg','규정']];
+  let h='<div class="searchrow"><div class="searchbox">'+ico('search',17)
+    +'<input id="q" type="search" placeholder="안내서·키워드 검색 (예: 생동성, CTD, 데이터 완전성)" value="'+esc(state.q)+'"></div></div>';
+  h+='<div class="filters">'+filters.map(([k,l])=>'<button class="fchip '+(state.f===k?'on':'')+'" data-f="'+k+'">'+l+'</button>').join('')+'</div>';
+  h+='<div class="typetoggle"><button class="sw" data-only="1" aria-pressed="'+state.onlyType+'"><i></i></button>'
+    +'<span>'+t.label+'에 해당하는 안내서만 보기</span></div>';
+
+  let list=allGuides().filter(g=>{
+    if(state.f==='reg'){ if(g.kind!=='reg')return false; }
+    else if(state.f!=='all'){ if(g.kind==='reg'||g.pillar!==state.f)return false; }
+    else { if(g.kind==='reg'&&false)return false; }
+    if(state.onlyType&&state.f!=='reg'){
+      if(g.kind==='reg')return false;
+      if(!g.types.includes(state.type))return false;
+    }
+    const q=state.q.trim().toLowerCase();
+    if(q){
+      const hay=(g.title+' '+g.no+' '+(g.tags||[]).join(' ')+' '+(g.summary||'')).toLowerCase();
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  });
+  const rank={efficacy:1,quality:2,gmp:3,all:4};
+  list.sort((a,b)=>{
+    if(state.f==='all'&&a.kind!==b.kind)return a.kind==='reg'?1:-1;
+    return b.iso.localeCompare(a.iso);
+  });
+  h+='<div class="count">'+list.length+'건 · 등록일 최신순</div>';
+  h+='<div id="doclist">'+list.map(g=>{
+    const pl=g.pillar&&g.pillar!=='all'?PILLARS[g.pillar]:null;
+    return '<button class="doc" data-guide="'+g.id+'">'
+      +'<div class="meta">'+(pl?'<span class="tag pl '+(g.pillar==='quality'?'quality':g.pillar==='gmp'?'gmp':'')+'">'+pl.name+'</span>':'<span class="tag">규정</span>')
+      +'<b>'+g.no+'</b><span>·</span><span>'+g.date+'</span>'+(g.isNew?'<span class="newbadge">NEW</span>':'')+'</div>'
+      +'<h5>'+g.title+'</h5>'
+      +'<div class="tags">'+(g.tags||[]).slice(0,3).map(x=>'<span class="tag">'+x+'</span>').join('')+'</div>'
+      +'</button>';
+  }).join('')+'</div>';
+  if(!list.length)h+='<div class="empty"><div class="ic">'+ico('search',22)+'</div><b>조건에 맞는 안내서가 없습니다</b><p>검색어를 줄이거나 필터를 전체로 바꿔 보세요.</p></div>';
+  $('#view-docs').innerHTML=h;
+  const q=$('#q');
+  if(q){q.addEventListener('input',e=>{state.q=e.target.value;renderDocs();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length);});}
+  renderNav();
+}
+
+/* ============ mine ============ */
+function renderMine(){
+  const ids=[...state.saved];
+  let h='<div class="shead" style="margin-top:6px"><h3>내 체크리스트</h3><span class="cnt">'+ids.length+'개 항목</span></div>';
+  if(!ids.length){
+    h+='<div class="empty"><div class="ic">'+ico('plus',22)+'</div><b>아직 담은 항목이 없습니다</b><p>심사 맵에서 항목을 열고<br>「체크리스트에 담기」를 누르면 여기에 모입니다.</p></div>';
+  } else {
+    ids.forEach(id=>{
+      const it=ITEMS[id],st=STATUS[it.status];
+      const done=it.check.filter((_,i)=>state.checked.has(id+'_'+i)).length;
+      h+='<div class="minecard"><div class="top"><span class="sdot '+st.dot+'"></span>'
+        +'<b style="flex:1;font-size:12.5px;letter-spacing:-.02em">'+it.name+'</b>'
+        +'<span class="status '+st.cls+'">'+st.label+'</span></div>'
+        +'<div class="bar"><i style="width:'+Math.round(done/it.check.length*100)+'%"></i></div>'
+        +'<div style="display:flex;justify-content:space-between;margin-top:8px;align-items:center">'
+        +'<span style="font-size:10.5px;color:#94A3B8">제출자료 '+done+'/'+it.check.length+'</span>'
+        +'<button class="rel" style="width:auto;padding:6px 9px;margin:0" data-item="'+id+'"><span class="ti" style="font-size:10.5px">열기</span>'+ico('chev',13)+'</button>'
+        +'</div></div>';
+    });
+  }
+  h+='<p class="disc">담은 항목과 체크 상태는 이 기기의 브라우저에 저장됩니다. 브라우저 방문기록·데이터를 지우면 함께 사라집니다.</p>';
+  $('#view-mine').innerHTML=h;
+}
+
+/* ============ sheet ============ */
+function itemOwner(id){
+  return Object.keys(TYPES).find(t=>PL.some(x=>TYPES[t].matrix[x].ids.includes(id)))||state.type;
+}
+function openItem(id){
+  const it=ITEMS[id];
+  const owner=itemOwner(id);
+  const pillar=PL.find(x=>TYPES[owner].matrix[x].ids.includes(id))||'efficacy';
+  const pl=PILLARS[pillar],st=STATUS[it.status];
+  let h='<div class="grab"></div><div class="phd" style="padding:12px 20px 0">'
+    +'<button class="closebtn" data-close="1" aria-label="닫기">'+ico('close',16)+'</button>'
+    +'<div class="line"><span class="ptag" style="background:'+pl.tint+';color:'+pl.color+'">'+pl.name+'</span>'
+    +'<span class="status '+st.cls+'">'+st.label+'</span></div>'
+    +'<h2>'+it.name+'</h2><div class="sub">'+TYPES[owner].label+' · '+it.brief+'</div></div>';
+  h+='<div class="pbody">';
+  h+='<div class="sec"><div class="sech"><h3>법적 근거</h3></div><ul class="blist">'
+    +it.basis.map(([k,v])=>'<li><span class="lb">'+k+'</span><span>'+v+'</span></li>').join('')+'</ul></div>';
+  h+='<div class="sec"><div class="sech"><h3>제출자료 체크리스트</h3><span class="n">'+it.check.length+'</span></div>'
+    +it.check.map((c,i)=>{
+      const on=state.checked.has(id+'_'+i);
+      return '<button class="chk" data-chk="'+id+'_'+i+'" aria-checked="'+on+'"><span class="box">'+ico('check',11)+'</span><span class="tx">'+c+'</span></button>';
+    }).join('')+'</div>';
+  h+='<div class="sec"><div class="sech"><h3>주요 보완 포인트</h3></div><ol class="reflist">'
+    +it.refusal.map((r,i)=>'<li><span class="n">'+(i+1)+'</span><div><b>'+r[0]+'</b><p>'+r[1]+'</p></div></li>').join('')+'</ol></div>';
+  if(it.guides&&it.guides.length){
+    h+='<div class="sec"><div class="sech"><h3>연계 안내서</h3><span class="n">'+it.guides.length+'</span></div>'
+      +it.guides.map(gid=>{const g=guideById(gid);if(!g)return'';
+        return '<button class="rel" data-guide="'+g.id+'"><span class="no">'+g.no+'</span><span class="ti">'+g.title+'</span><span class="chev">'+ico('chev',14)+'</span></button>';
+      }).join('')+'</div>';
+  }
+  h+='</div>';
+  const saved=state.saved.has(id);
+  h+='<div class="pfoot"><button class="btn '+(saved?'saved':'')+'" data-save="'+id+'">'
+    +ico(saved?'check':'plus',16)+(saved?'체크리스트에 담김':'체크리스트에 담기')+'</button></div>';
+  showPanel(h);
+}
+function openGuide(id){
+  const g=guideById(id);
+  const pl=g.pillar&&g.pillar!=='all'?PILLARS[g.pillar]:null;
+  const related=Object.keys(ITEMS).filter(k=>ITEMS[k].guides&&ITEMS[k].guides.includes(g.id)&&
+    PL.some(p=>TYPES[state.type].matrix[p].ids.includes(k))).slice(0,4);
+  let h='<div class="grab"></div><div class="phd" style="padding:12px 20px 0">'
+    +'<button class="closebtn" data-close="1" aria-label="닫기">'+ico('close',16)+'</button>'
+    +'<div class="line">'+(pl?'<span class="ptag" style="background:'+pl.tint+';color:'+pl.color+'">'+pl.name+'</span>':'<span class="ptag" style="background:#F1F5F9;color:#475569">규정</span>')
+    +(g.isNew?'<span class="newbadge">NEW</span>':'')+'</div>'
+    +'<h2 style="font-size:16.5px">'+g.title+'</h2>'
+    +'<div class="sub">'+g.no+' · '+g.date+(g.dept?' · '+g.dept:'')+'</div></div>';
+  h+='<div class="pbody"><div class="sec"><div class="sech"><h3>안내서 개요</h3></div>'
+    +'<p style="font-size:12px;line-height:1.75;color:#41506A;margin:0">'+g.summary+'</p></div>';
+  if(g.types&&g.types.length){
+    h+='<div class="sec"><div class="sech"><h3>적용 품목 유형</h3></div><div class="tags">'
+      +g.types.map(k=>'<span class="tag ty">'+TYPES[k].label+'</span>').join('')+'</div></div>';
+  }
+  if(g.tags&&g.tags.length){
+    h+='<div class="sec"><div class="sech"><h3>키워드</h3></div><div class="tags">'
+      +g.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div></div>';
+  }
+  if(related.length){
+    h+='<div class="sec"><div class="sech"><h3>이 유형에서 연결되는 심사 항목</h3></div>'
+      +related.map(k=>{const it=ITEMS[k];return '<button class="rel" data-item="'+k+'"><span class="no">'+STATUS[it.status].label+'</span><span class="ti">'+it.name+'</span><span class="chev">'+ico('chev',14)+'</span></button>';}).join('')+'</div>';
+  }
+  if(g.url){
+    h+='<div class="sec"><a class="btn" style="text-decoration:none;background:#F1F5F9;color:#334155" href="'+g.url+'" target="_blank" rel="noopener">식약처 원문 열기 '+ico('chev',15)+'</a></div>';
+  }
+  h+='</div>';
+  showPanel(h);
+}
+function showPanel(h){
+  $('#panel').innerHTML=h;
+  $('#scrim').hidden=false;
+  requestAnimationFrame(()=>{$('#scrim').classList.add('on');$('#sheet').classList.add('open');});
+  document.body.classList.add('lock');
+  $('#panel .body, #panel .pbody').forEach&&0;
+}
+function closeSheet(){
+  $('#sheet').classList.remove('open');
+  $('#scrim').classList.remove('on');
+  document.body.classList.remove('lock');
+  setTimeout(()=>{$('#scrim').hidden=true;$('#panel').innerHTML='';},240);
+}
+
+/* ============ events ============ */
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');
+  if(go){goView(go.dataset.go);return;}
+  const ty=e.target.closest('[data-type]');
+  if(ty){state.type=ty.dataset.type;window.scrollTo(0,0);renderMap();renderDocs();renderMine();closeSheet();return;}
+  const it=e.target.closest('[data-item]');
+  if(it){e.preventDefault();openItem(it.dataset.item);return;}
+  const gd=e.target.closest('[data-guide]');
+  if(gd){e.preventDefault();openGuide(gd.dataset.guide);return;}
+  const f=e.target.closest('[data-f]');
+  if(f){state.f=f.dataset.f;renderDocs();return;}
+  const on=e.target.closest('[data-only]');
+  if(on){state.onlyType=!state.onlyType;renderDocs();return;}
+  const ck=e.target.closest('[data-chk]');
+  if(ck){
+    const k=ck.dataset.chk;
+    if(state.checked.has(k))state.checked.delete(k);else state.checked.add(k);
+    ck.setAttribute('aria-checked',state.checked.has(k));
+    saveStore();
+    if(state.view==='mine')renderMine();
+    return;
+  }
+  const sv=e.target.closest('[data-save]');
+  if(sv){
+    const id=sv.dataset.save;
+    if(state.saved.has(id))state.saved.delete(id);else state.saved.add(id);
+    saveStore();
+    openItem(id);renderNav();renderMine();
+    return;
+  }
+  if(e.target.closest('[data-close]')||e.target.id==='scrim'){closeSheet();return;}
+  if(e.target.closest('#topsearch')){goView('docs');return;}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+
+/* ============ boot ============ */
+loadStore();
+$('#topsearch').innerHTML=ico('search',17);
+renderNav();renderViews();renderMap();renderDocs();renderMine();
+</script>
+</body>
+</html>
